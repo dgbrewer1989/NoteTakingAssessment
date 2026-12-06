@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS note
+(
+    id         BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_Id    BIGINT      NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+    note       TEXT        NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
